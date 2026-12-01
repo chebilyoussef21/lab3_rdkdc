@@ -12,7 +12,7 @@ function Jb = urBodyJacobian(q, type)
     elseif strcmpi(type, 'ur5e')
         L0 = 0.1625;
         L1 = 0.425;
-        L2 = 0.392;
+        L2 = 0.3922;
         L3 = 0.1333;
         L4 = 0.0997;
         L5 = 0.0996;
@@ -20,15 +20,26 @@ function Jb = urBodyJacobian(q, type)
         error('Invalid robot type');
     end
    
-    % twist coordinates xi=[v w] with components derived using frame convention of Fig 1
-    xi1 = [0; 0; 0; 0; 0; 1];
-    xi2 = [-L0; 0; 0; 0; 1; 0];
-    xi3 = [L0+L1; 0; 0; 0; -1; 0];
-    xi4 = [-(L0+L1+L2); 0; 0; 0; 1; 0];
-    xi5 = [L3; 0; 0; 0; 0; 1];
-    xi6 = [-(L0+L1+L2+L4); 0; 0; 0; 1; 0];
-    Xi = [xi1, xi2, xi3, xi4, xi5, xi6]; % we store twists as columns so we can loop through them
-    
+    % Twists use [v; w]. Keep the original UR5 geometry.
+    if strcmpi(type, 'ur5e')
+        % Zero-angle joint axes and moments in ROS base_link.
+        xi1 = [0; 0; 0; 0; 0; 1];
+        xi2 = [-L0; 0; 0; 0; 1; 0];
+        xi3 = [-L0; 0; L1; 0; 1; 0];
+        xi4 = [-L0; 0; L1+L2; 0; 1; 0];
+        xi5 = [-L3; L1+L2; 0; 0; 0; -1];
+        xi6 = [L4-L0; 0; L1+L2; 0; 1; 0];
+    else
+        xi1 = [0; 0; 0; 0; 0; 1];
+        xi2 = [-L0; 0; 0; 0; 1; 0];
+        xi3 = [L0+L1; 0; 0; 0; -1; 0];
+        xi4 = [-(L0+L1+L2); 0; 0; 0; 1; 0];
+        xi5 = [L3; 0; 0; 0; 0; 1];
+        xi6 = [-(L0+L1+L2+L4); 0; 0; 0; 1; 0];
+    end
+
+    Xi = [xi1, xi2, xi3, xi4, xi5, xi6];
+
     % ITERATIVE LOOP => find Js
     Js = zeros(6,6); %spatial Jacobian Js
     G = eye(4); % composed/accumulated transformation
@@ -43,7 +54,7 @@ function Jb = urBodyJacobian(q, type)
             ];
         Js(:,i) = Ad_g * Xi(:,i); % transformed twist xi'
         % then we update accumulated transformation with current exponential
-        xi_hat = SKEW6(Xi(:,i)); %SKEW6 method from lab 1
+        xi_hat = SKEW6(Xi(:,i));
         gi = expm(xi_hat*q(i));
         G = G*gi;
     end
