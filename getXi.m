@@ -4,7 +4,6 @@ function xi = getXi(g)
     xi_hat = logm(g); %SE(3) to se(3) matrix log mapping
     
     v = xi_hat(1:3,4); %linear velocity component of twist
-    w = xi_hat(4:6,4); %angular velocity component of twist (omega)
     w_hat = xi_hat(1:3,1:3); %skew symmetric representation of w (omega)
     
     % NORMALIZE Ensure skew-symmetry to reduce numerical errors
