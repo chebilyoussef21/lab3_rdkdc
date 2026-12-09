@@ -27,7 +27,7 @@ function check_urRRcontrol
     duration = max(5,max(abs(q_start-q(:)))/0.20);
     ur.move_joints(q_start,duration);
     pause(duration+3);
-    input('Capture initial pose, then press Enter.'); 
+    %input('Capture initial pose, then press Enter.'); 
     %-->technique inspired by other class with MATLAB to make sure we are able to take screenshots in time
     
     % Resolved rate controller
@@ -39,7 +39,7 @@ function check_urRRcontrol
     position_error = 100*norm(gactual(1:3,4)-gdesired(1:3,4));
     fprintf('ROS2 positional error: %.6f cm\n',position_error);
     assert(finalerr >= 0,'Controller failed to converge.');
-    input('Capture final pose, then press Enter.');
+    %input('Capture final pose, then press Enter.');
     
     %% Test 2: Singularity detection
     disp('Test 2: Singularity detection');

@@ -34,12 +34,10 @@ function finalerr = urRRcontrol(gdesired, K, ur, type)
     
         % we check if convergence has been achieved and wrap up if so
         if norm(v) < v_tol && norm(w) < w_tol
-            % Compute final positional error in centimeters
-            finalerr = 100*norm(gcurrent(1:3,4) - gdesired(1:3,4));
-    
+            % final positional error
+            finalerr = 100*norm(gcurrent(1:3,4) - gdesired(1:3,4)); %in cm
             fprintf('Convergence achieved after %d iterations\n', k);
             fprintf('Final positional error: %.4f cm\n', finalerr);
-    
             return;
         end
     

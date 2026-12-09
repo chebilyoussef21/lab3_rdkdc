@@ -6,7 +6,7 @@ function check_fwd_kins
     ur = ur5_interface();
     tf_frame.get_tf_tree();
     tf_frame.get_tf_pub();
-    pause(60);
+    pause(2);
     for k = 1:2
         target = poses(:,k);
         ur.move_joints(target,5);
