@@ -43,10 +43,10 @@ function gst_poe = urFwdKin(q, type)
         
         % zero configuration gst(0)
         gst0 = [
-            1,  0, 0, 0;
-            0,  0, 1, L3+L5;
-            0, -1, 0, L0+L1+L2+L4;
-            0,  0, 0, 1
+            -1, 0, 0, L1+L2;
+            0, 0, 1, L3+L5;
+            0, 1, 0, L0-L4;
+            0, 0, 0, 1
             ];
         
     end
